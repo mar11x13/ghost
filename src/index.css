@@ -1,0 +1,253 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "maplibre-gl/dist/maplibre-gl.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --surface-elevated: #eeede8;
+  --surface-overlay: rgba(255, 255, 255, 0.88);
+  --surface-hover: rgba(17, 18, 20, 0.045);
+  --border: rgba(17, 18, 20, 0.09);
+  --border-strong: rgba(17, 18, 20, 0.16);
+  --ink: #111214;
+  --ink-secondary: #565a62;
+  --ink-tertiary: #848890;
+  --accent: #b96f04;
+  --accent-soft: rgba(185, 111, 4, 0.11);
+  --accent-border: rgba(185, 111, 4, 0.3);
+  --accent-ink: #ffffff;
+  --danger: #b42318;
+  --danger-soft: rgba(180, 35, 24, 0.09);
+  --device-ink: #475467;
+  --shadow-float: 0 8px 28px rgba(17, 18, 20, 0.09), 0 1px 2px rgba(17, 18, 20, 0.06);
+  --shadow-hairline: 0 1px 2px rgba(17, 18, 20, 0.04);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0b0c0e;
+  --surface: #121417;
+  --surface-elevated: #181b20;
+  --surface-overlay: rgba(18, 20, 23, 0.86);
+  --surface-hover: rgba(255, 255, 255, 0.055);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --ink: #f2f3f5;
+  --ink-secondary: #9297a0;
+  --ink-tertiary: #5e636d;
+  --accent: #e8a838;
+  --accent-soft: rgba(232, 168, 56, 0.13);
+  --accent-border: rgba(232, 168, 56, 0.32);
+  --accent-ink: #0b0c0e;
+  --danger: #f0655a;
+  --danger-soft: rgba(240, 101, 90, 0.12);
+  --device-ink: #8fa1b3;
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-hairline: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+
+  /* Prevent iOS Safari zoom on input focus */
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.glass-panel {
+  background-color: var(--surface-overlay);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.solid-chrome {
+  background-color: var(--surface);
+}
+
+/* Keep MapLibre attribution cleanly above mobile bottom sheet / tab bar */
+@media (max-width: 767px) {
+  .maplibregl-ctrl-bottom-right {
+    bottom: 62px !important;
+  }
+}
+
+/* Custom slim scrollbars */
+.scroll-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.scroll-quiet::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.scroll-quiet::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-quiet::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Range input — precision hairline slider */
+input[type="range"].ghost-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].ghost-range:focus {
+  outline: none;
+}
+input[type="range"].ghost-range::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+input[type="range"].ghost-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5.5px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 120ms ease;
+}
+input[type="range"].ghost-range::-webkit-slider-thumb:active {
+  transform: scale(1.15);
+}
+input[type="range"].ghost-range::-moz-range-track {
+  height: 3px;
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+input[type="range"].ghost-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 2px solid var(--surface);
+}
+
+/* MapLibre styling harmonization */
+.maplibregl-canvas-container {
+  outline: none;
+}
+.maplibregl-ctrl-bottom-left,
+.maplibregl-ctrl-bottom-right {
+  font-family: "Inter Variable", "Inter", sans-serif;
+}
+.maplibregl-ctrl-attrib {
+  background: var(--surface-overlay) !important;
+  color: var(--ink-tertiary) !important;
+  font-size: 9.5px !important;
+  border-radius: 6px !important;
+  padding: 1px 6px !important;
+  margin: 0 8px 8px 8px !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--ink-secondary) !important;
+}
+.maplibregl-ctrl-attrib-button {
+  display: none !important;
+}
+
+/* Subtle pulsing ring for active simulation marker only */
+@keyframes ghost-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.ghost-sim-ring {
+  animation: ghost-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghost-sim-ring {
+    animation: none;
+  }
+}
+
+/* Subtle view entrance */
+@keyframes ghost-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.view-enter {
+  animation: ghost-fade-in 160ms ease-out;
+}
