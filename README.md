@@ -27,6 +27,18 @@ npm run build
 npm run preview
 ```
 
+## Deploy Free with GitHub Pages
+
+A GitHub Actions workflow is included at `.github/workflows/deploy.yml`.
+
+1. Push the project to the GitHub repository named `ghost` on the `main` branch.
+2. In the repository, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. Open the **Actions** tab and monitor **Deploy GHOST to GitHub Pages**. It also supports manual runs via **Run workflow**.
+5. For the repository `mar11x13/ghost`, the expected site URL is `https://mar11x13.github.io/ghost/` once deployment succeeds.
+
+The workflow builds with `VITE_BASE=/ghost/`, which is required for a GitHub Pages project site. The normal local build uses `/` as its base, so it also works on a root-domain host such as Cloudflare Pages.
+
 ## Deploy Free with Cloudflare Pages
 
 1. In the Cloudflare Dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**.
@@ -34,7 +46,7 @@ npm run preview
 3. Configure:
    - **Framework preset:** Vite
    - **Build command:** `npm run build`
-   - **Output directory:** `dist`
+   - **Build output directory:** `dist`
 4. Deploy. Security headers and SPA routing are preconfigured in `public/_headers` and `public/_redirects`.
 
 Or deploy directly via Wrangler:

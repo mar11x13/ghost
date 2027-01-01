@@ -3,7 +3,12 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// Root-relative by default for Cloudflare Pages and custom domains.
+// GitHub Pages project sites set VITE_BASE=/ghost/ in the Actions workflow.
+const base = process.env.VITE_BASE || '/';
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     tailwindcss(),
@@ -18,22 +23,22 @@ export default defineConfig({
         background_color: '#0B0C0E',
         display: 'standalone',
         orientation: 'portrait',
-        scope: '/',
-        start_url: '/',
+        scope: base,
+        start_url: base,
         categories: ['utilities', 'developer', 'navigation'],
         icons: [
           {
-            src: '/pwa-192.png',
+            src: `${base}pwa-192.png`,
             sizes: '192x192',
             type: 'image/png',
           },
           {
-            src: '/pwa-512.png',
+            src: `${base}pwa-512.png`,
             sizes: '512x512',
             type: 'image/png',
           },
           {
-            src: '/pwa-maskable-512.png',
+            src: `${base}pwa-maskable-512.png`,
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
@@ -43,7 +48,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-        navigateFallback: '/index.html',
+        navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
           {
